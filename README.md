@@ -196,6 +196,30 @@ user_id = str # Optional
 
 ```
 
+##### Get users
+Get all the users available in the system (sorted in descending order of creation date), with pagination.
+
+```
+URL: GET /public-api/users
+
+Parameters:
+page_num = int # Default = 1
+page_size = int # Default = 10
+```
+```json
+{
+    "result": true,
+    "users": [
+        {
+            "id": 1,
+            "name": "Suresh Subramaniam",
+            "created_at": 1475820997000000,
+            "updated_at": 1475820997000000,
+        }
+    ]
+}
+```
+
 ##### Create user
 ```
 URL: POST /public-api/users
@@ -279,7 +303,50 @@ You'll see `(env)` show up at the beginning of the command line if you've starte
 tornado==6.1
 ```
 
-### Run the listing service
+### Run all services with Make (recommended)
+
+A `Makefile` is provided to run everything at once:
+
+```bash
+# One-time setup: creates virtualenv and installs dependencies
+make setup
+
+# Start all services in the background (logs in logs/)
+make run
+
+# Seed dummy data: 10 users x 10 listings each (idempotent)
+make seed
+
+# Run smoke tests against the running services
+make test
+
+# Stop all services
+make stop
+
+# Stop services and remove logs/dbs
+make clean
+```
+
+Services started by `make run`:
+
+| Service          | URL                                   |
+|------------------|---------------------------------------|
+| Listing service  | `http://localhost:6000/listings`      |
+| User service     | `http://localhost:6001/users`         |
+| Public API       | `http://localhost:6002/public-api/*`  |
+| Web frontend     | `http://localhost:8000`               |
+
+The web frontend (`frontend/`, plain HTML/CSS/JS) only talks to the public API.
+Individual services can also be run separately for development (debug/auto-reload):
+
+```bash
+make run-listing   # port 6000
+make run-user      # port 6001
+make run-public    # port 6002
+make run-frontend  # port 8000
+```
+
+### Run the listing service (manual)
 Now we're all set to run the listing service!
 
 ```bash

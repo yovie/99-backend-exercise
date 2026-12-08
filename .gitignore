@@ -4,3 +4,6 @@ env/
 # Ignore SQLite db files
 *.db
 /.idea/
+
+# Ignore service logs/pids
+logs/
